@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duplicate Question Finder</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+  <link rel="stylesheet" href="/static/app.css?v=3">
+</head>
+<body>
+  <!-- ============ top navigation ============ -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#/finder">
+        <span class="logo">DQ</span>
+        <span class="brand-text">Duplicate<b>Finder</b></span>
+      </a>
+      <nav class="links">
+        <a href="#/finder" data-route="finder">Finder</a>
+        <a href="#/insights" data-route="insights">Insights</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="corpus-pill" id="corpusPill">Loading…</span>
+        <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+        <div class="settings-wrap">
+          <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙️</button>
+          <div class="popover" id="settings" hidden>
+            <h4>Settings</h4>
+            <label class="field-label">TF-IDF terms</label>
+            <div class="seg" id="analyzerSeg">
+              <button data-v="word" class="on">Words</button>
+              <button data-v="char">Char trigrams</button>
+            </div>
+            <p class="hint">Words = stemmed words without stop-words. Char trigrams = tolerant of typos.</p>
+            <label class="field-label">Duplicate threshold <b id="thrVal">0.45</b></label>
+            <input type="range" id="thr" min="0.05" max="0.95" step="0.01" value="0.45">
+            <label class="field-label">Results to show <b id="topVal">10</b></label>
+            <input type="range" id="topN" min="3" max="30" step="1" value="10">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ================= FINDER ================= -->
+    <section class="page" id="page-finder">
+      <div class="hero">
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <div class="hero-inner">
+          <span class="eyebrow">NLP · trigram index + TF-IDF cosine</span>
+          <h1>Has this question <span class="grad">already been asked?</span></h1>
+          <p class="sub" id="heroSub">Search real Quora questions for ones that mean the same thing.</p>
+
+          <div class="mode-toggle" role="tablist">
+            <button class="on" data-mode="search">🔎 Search</button>
+            <button data-mode="compare">⚖️ Compare two</button>
+            <span class="slider"></span>
+          </div>
+
+          <!-- search box -->
+          <form class="searchbox" id="searchForm" autocomplete="off">
+            <span class="sb-icon">🔎</span>
+            <input id="q" maxlength="600" placeholder="Type a question, e.g. How do I reset my password?">
+            <button type="submit" class="btn primary">Search</button>
+          </form>
+          <div class="chips-row" id="findExamples"></div>
+
+          <!-- compare box -->
+          <form class="comparebox" id="compareForm" autocomplete="off" hidden>
+            <div class="cmp-inputs">
+              <textarea id="qa" rows="2" maxlength="600" placeholder="Question A"></textarea>
+              <button type="button" class="swap" id="swapBtn" title="Swap">⇄</button>
+              <textarea id="qb" rows="2" maxlength="600" placeholder="Question B"></textarea>
+            </div>
+            <button type="submit" class="btn primary wide">Compare</button>
+          </form>
+          <div class="chips-row" id="cmpExamples" hidden></div>
+          <div class="form-error" id="formError" hidden></div>
+        </div>
+      </div>
+
+      <div class="container" id="finderBody"></div>
+    </section>
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="page" id="page-insights" hidden>
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h2>Insights</h2>
+            <p>Where the data came from, how well the method scores, and what you searched.</p>
+          </div>
+          <div class="tabs" id="insTabs">
+            <button class="on" data-tab="dataset">📦 Dataset</button>
+            <button data-tab="evaluation">📊 Evaluation</button>
+            <button data-tab="history">🕘 History</button>
+          </div>
+        </div>
+        <div id="insBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">CIC-401 NLP · Duplicate Question Finder · data: Quora Question Pairs (Kaggle)</footer>
+  <div class="toasts" id="toasts"></div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+case_id,question1,question2,expected,note
+1,How do I reset my password?,How can I change my password?,1,acceptance check - paraphrase
+2,How do I reset my password?,How do I reset my router?,0,acceptance check - shared verb different object
+3,What is the best way to learn Python?,How should I start learning Python programming?,1,paraphrase
+4,What is the best way to learn Python?,What is the best way to learn Java?,0,one entity changed
+5,How can I lose weight quickly?,What are the fastest ways to lose weight?,1,paraphrase
+6,How can I lose weight quickly?,How can I gain weight quickly?,0,antonym verb
+7,Why is the sky blue?,What makes the sky look blue?,1,paraphrase
+8,Why is the sky blue?,Why is the ocean blue?,0,entity changed
+9,How do I delete my Facebook account?,How can I permanently delete my Facebook account?,1,added adverb
+10,How do I delete my Facebook account?,How do I delete my Instagram account?,0,entity changed
+11,What are the benefits of drinking green tea?,Is green tea good for your health?,1,low word overlap
+12,What are the benefits of drinking green tea?,What are the side effects of drinking green tea?,0,opposite intent
+13,How do I make money online?,What are some ways to earn money online?,1,synonym verb
+14,How do I make money online?,How do I make money in the stock market?,0,different topic
+15,Who will win the 2026 FIFA World Cup?,Which team will win the FIFA World Cup 2026?,1,reordered
+16,Who will win the 2026 FIFA World Cup?,Who won the 2022 FIFA World Cup?,0,different year and tense
+17,What is the capital of Australia?,Which city is the capital of Australia?,1,paraphrase
+18,What is the capital of Australia?,What is the population of Australia?,0,different attribute
+19,How can I improve my English speaking skills?,How do I improve my spoken English?,1,paraphrase
+20,How can I improve my English speaking skills?,How can I improve my English writing skills?,0,one word changed
+21,What is machine learning?,What is machine learning in simple words?,1,added phrase
+22,What is machine learning?,What is the difference between machine learning and deep learning?,0,comparison question
+23,How do I get rid of acne?,What is the best way to remove pimples?,1,synonyms - hard for word overlap
+24,How do I get rid of acne?,How do I get rid of dandruff?,0,entity changed
+25,Is it safe to travel to Pakistan?,Is Pakistan a safe country for tourists?,1,paraphrase
+26,Is it safe to travel to Pakistan?,What is the best time to travel to Pakistan?,0,different intent
+27,How do I hack a WiFi password?,How can I crack a wifi password?,1,synonym verb
+28,How do I hack a WiFi password?,How do I change my WiFi password?,0,different intent
+29,What should I do to stop procrastinating?,How can I stop procrastination?,1,morphology
+30,What should I do to stop procrastinating?,What should I do to stop snoring?,0,entity changed
+31,How do I prepare for the GRE exam?,What is the best strategy to prepare for GRE?,1,paraphrase
+32,How do I prepare for the GRE exam?,How do I prepare for the GMAT exam?,0,entity changed
+33,What are the best movies of all time?,Which movies are the best ever made?,1,paraphrase
+34,What are the best movies of all time?,What are the best books of all time?,0,entity changed
+35,How does a car engine work?,How do car engines work?,1,morphology plural
+36,How does a car engine work?,How does an electric car work?,0,different object
+37,Why do cats purr?,What is the reason cats purr?,1,paraphrase
+38,Why do cats purr?,Why do dogs bark?,0,different question
+39,How do I start a small business?,What are the steps to start a small business?,1,paraphrase
+40,How do I start a small business?,How do I close a small business?,0,antonym verb

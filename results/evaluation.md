@@ -1,0 +1,83 @@
+# Evaluation results
+
+Unseen hand-written cases: 40  |  Kaggle dev pairs used for threshold tuning: 3000
+
+| Method | Threshold (tuned on dev) | Dev F1 | Precision | Recall | **F1** | Accuracy |
+|---|---|---|---|---|---|---|
+| tfidf_word | 0.45 | 0.6556 | 0.5 | 0.85 | **0.6296** | 0.5 |
+| tfidf_char | 0.44 | 0.6702 | 0.4242 | 0.7 | **0.5283** | 0.375 |
+| exact_match_baseline | None | 0.0121 | 0.0 | 0.0 | **0.0** | 0.5 |
+
+## Mistakes of tfidf_word (20)
+
+- case 2 expected=0 predicted=1 score=0.542: "How do I reset my password?" vs "How do I reset my router?" (acceptance check - shared verb different object)
+- case 4 expected=0 predicted=1 score=0.5633: "What is the best way to learn Python?" vs "What is the best way to learn Java?" (one entity changed)
+- case 6 expected=0 predicted=1 score=0.6992: "How can I lose weight quickly?" vs "How can I gain weight quickly?" (antonym verb)
+- case 8 expected=0 predicted=1 score=0.4759: "Why is the sky blue?" vs "Why is the ocean blue?" (entity changed)
+- case 10 expected=0 predicted=1 score=0.7022: "How do I delete my Facebook account?" vs "How do I delete my Instagram account?" (entity changed)
+- case 12 expected=0 predicted=1 score=0.7176: "What are the benefits of drinking green tea?" vs "What are the side effects of drinking green tea?" (opposite intent)
+- case 14 expected=0 predicted=1 score=0.5124: "How do I make money online?" vs "How do I make money in the stock market?" (different topic)
+- case 16 expected=0 predicted=1 score=0.504: "Who will win the 2026 FIFA World Cup?" vs "Who won the 2022 FIFA World Cup?" (different year and tense)
+- case 18 expected=0 predicted=1 score=0.4746: "What is the capital of Australia?" vs "What is the population of Australia?" (different attribute)
+- case 20 expected=0 predicted=1 score=0.7218: "How can I improve my English speaking skills?" vs "How can I improve my English writing skills?" (one word changed)
+- case 22 expected=0 predicted=1 score=0.7097: "What is machine learning?" vs "What is the difference between machine learning and deep learning?" (comparison question)
+- case 23 expected=1 predicted=0 score=0: "How do I get rid of acne?" vs "What is the best way to remove pimples?" (synonyms - hard for word overlap)
+- case 26 expected=0 predicted=1 score=0.6815: "Is it safe to travel to Pakistan?" vs "What is the best time to travel to Pakistan?" (different intent)
+- case 28 expected=0 predicted=1 score=0.7485: "How do I hack a WiFi password?" vs "How do I change my WiFi password?" (different intent)
+- case 29 expected=1 predicted=0 score=0.2448: "What should I do to stop procrastinating?" vs "How can I stop procrastination?" (morphology)
+- case 32 expected=0 predicted=1 score=0.5505: "How do I prepare for the GRE exam?" vs "How do I prepare for the GMAT exam?" (entity changed)
+- case 33 expected=1 predicted=0 score=0.3854: "What are the best movies of all time?" vs "Which movies are the best ever made?" (paraphrase)
+- case 34 expected=0 predicted=1 score=0.7036: "What are the best movies of all time?" vs "What are the best books of all time?" (entity changed)
+- case 36 expected=0 predicted=1 score=0.5295: "How does a car engine work?" vs "How does an electric car work?" (different object)
+- case 40 expected=0 predicted=1 score=0.6749: "How do I start a small business?" vs "How do I close a small business?" (antonym verb)
+
+## Mistakes of tfidf_char (25)
+
+- case 2 expected=0 predicted=1 score=0.5438: "How do I reset my password?" vs "How do I reset my router?" (acceptance check - shared verb different object)
+- case 3 expected=1 predicted=0 score=0.4288: "What is the best way to learn Python?" vs "How should I start learning Python programming?" (paraphrase)
+- case 4 expected=0 predicted=1 score=0.5941: "What is the best way to learn Python?" vs "What is the best way to learn Java?" (one entity changed)
+- case 5 expected=1 predicted=0 score=0.3983: "How can I lose weight quickly?" vs "What are the fastest ways to lose weight?" (paraphrase)
+- case 6 expected=0 predicted=1 score=0.8064: "How can I lose weight quickly?" vs "How can I gain weight quickly?" (antonym verb)
+- case 8 expected=0 predicted=1 score=0.5127: "Why is the sky blue?" vs "Why is the ocean blue?" (entity changed)
+- case 10 expected=0 predicted=1 score=0.6215: "How do I delete my Facebook account?" vs "How do I delete my Instagram account?" (entity changed)
+- case 11 expected=1 predicted=0 score=0.2788: "What are the benefits of drinking green tea?" vs "Is green tea good for your health?" (low word overlap)
+- case 12 expected=0 predicted=1 score=0.6855: "What are the benefits of drinking green tea?" vs "What are the side effects of drinking green tea?" (opposite intent)
+- case 14 expected=0 predicted=1 score=0.5306: "How do I make money online?" vs "How do I make money in the stock market?" (different topic)
+- case 16 expected=0 predicted=1 score=0.6497: "Who will win the 2026 FIFA World Cup?" vs "Who won the 2022 FIFA World Cup?" (different year and tense)
+- case 18 expected=0 predicted=1 score=0.5508: "What is the capital of Australia?" vs "What is the population of Australia?" (different attribute)
+- case 20 expected=0 predicted=1 score=0.8071: "How can I improve my English speaking skills?" vs "How can I improve my English writing skills?" (one word changed)
+- case 22 expected=0 predicted=1 score=0.6644: "What is machine learning?" vs "What is the difference between machine learning and deep learning?" (comparison question)
+- case 23 expected=1 predicted=0 score=0: "How do I get rid of acne?" vs "What is the best way to remove pimples?" (synonyms - hard for word overlap)
+- case 24 expected=0 predicted=1 score=0.4831: "How do I get rid of acne?" vs "How do I get rid of dandruff?" (entity changed)
+- case 26 expected=0 predicted=1 score=0.7201: "Is it safe to travel to Pakistan?" vs "What is the best time to travel to Pakistan?" (different intent)
+- case 28 expected=0 predicted=1 score=0.7162: "How do I hack a WiFi password?" vs "How do I change my WiFi password?" (different intent)
+- case 30 expected=0 predicted=1 score=0.5007: "What should I do to stop procrastinating?" vs "What should I do to stop snoring?" (entity changed)
+- case 31 expected=1 predicted=0 score=0.4224: "How do I prepare for the GRE exam?" vs "What is the best strategy to prepare for GRE?" (paraphrase)
+- case 32 expected=0 predicted=1 score=0.7749: "How do I prepare for the GRE exam?" vs "How do I prepare for the GMAT exam?" (entity changed)
+- case 33 expected=1 predicted=0 score=0.432: "What are the best movies of all time?" vs "Which movies are the best ever made?" (paraphrase)
+- case 34 expected=0 predicted=1 score=0.6883: "What are the best movies of all time?" vs "What are the best books of all time?" (entity changed)
+- case 36 expected=0 predicted=1 score=0.4537: "How does a car engine work?" vs "How does an electric car work?" (different object)
+- case 40 expected=0 predicted=1 score=0.7414: "How do I start a small business?" vs "How do I close a small business?" (antonym verb)
+
+## Mistakes of exact_match_baseline (20)
+
+- case 1 expected=1 predicted=0: "How do I reset my password?" vs "How can I change my password?" (acceptance check - paraphrase)
+- case 3 expected=1 predicted=0: "What is the best way to learn Python?" vs "How should I start learning Python programming?" (paraphrase)
+- case 5 expected=1 predicted=0: "How can I lose weight quickly?" vs "What are the fastest ways to lose weight?" (paraphrase)
+- case 7 expected=1 predicted=0: "Why is the sky blue?" vs "What makes the sky look blue?" (paraphrase)
+- case 9 expected=1 predicted=0: "How do I delete my Facebook account?" vs "How can I permanently delete my Facebook account?" (added adverb)
+- case 11 expected=1 predicted=0: "What are the benefits of drinking green tea?" vs "Is green tea good for your health?" (low word overlap)
+- case 13 expected=1 predicted=0: "How do I make money online?" vs "What are some ways to earn money online?" (synonym verb)
+- case 15 expected=1 predicted=0: "Who will win the 2026 FIFA World Cup?" vs "Which team will win the FIFA World Cup 2026?" (reordered)
+- case 17 expected=1 predicted=0: "What is the capital of Australia?" vs "Which city is the capital of Australia?" (paraphrase)
+- case 19 expected=1 predicted=0: "How can I improve my English speaking skills?" vs "How do I improve my spoken English?" (paraphrase)
+- case 21 expected=1 predicted=0: "What is machine learning?" vs "What is machine learning in simple words?" (added phrase)
+- case 23 expected=1 predicted=0: "How do I get rid of acne?" vs "What is the best way to remove pimples?" (synonyms - hard for word overlap)
+- case 25 expected=1 predicted=0: "Is it safe to travel to Pakistan?" vs "Is Pakistan a safe country for tourists?" (paraphrase)
+- case 27 expected=1 predicted=0: "How do I hack a WiFi password?" vs "How can I crack a wifi password?" (synonym verb)
+- case 29 expected=1 predicted=0: "What should I do to stop procrastinating?" vs "How can I stop procrastination?" (morphology)
+- case 31 expected=1 predicted=0: "How do I prepare for the GRE exam?" vs "What is the best strategy to prepare for GRE?" (paraphrase)
+- case 33 expected=1 predicted=0: "What are the best movies of all time?" vs "Which movies are the best ever made?" (paraphrase)
+- case 35 expected=1 predicted=0: "How does a car engine work?" vs "How do car engines work?" (morphology plural)
+- case 37 expected=1 predicted=0: "Why do cats purr?" vs "What is the reason cats purr?" (paraphrase)
+- case 39 expected=1 predicted=0: "How do I start a small business?" vs "What are the steps to start a small business?" (paraphrase)
