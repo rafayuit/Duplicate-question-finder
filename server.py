@@ -188,7 +188,8 @@ def create_app(data_dir=None, preload=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=5000)
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 5000)))
+    ap.add_argument("--host", default="127.0.0.1", help="use 0.0.0.0 to accept connections from other machines")
     ap.add_argument("--data-dir", default=None)
     ap.add_argument("--open", action="store_true", help="open the app in the default browser")
     args = ap.parse_args()
@@ -199,4 +200,4 @@ if __name__ == "__main__":
     if args.open:
         import webbrowser
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
-    application.run(host="127.0.0.1", port=args.port, debug=False, threaded=True)
+    application.run(host=args.host, port=args.port, debug=False, threaded=True)

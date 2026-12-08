@@ -1,3 +1,14 @@
+---
+title: Duplicate Question Finder
+emoji: 🔎
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: Trigram index + TF-IDF cosine duplicate question search
+---
+
 # Duplicate Question Finder — CIC-401 NLP Assignment (Option 2)
 
 Type a new question and the app finds questions already asked that mean the same thing.
@@ -100,6 +111,33 @@ developing (30k pairs still gives over 20k questions).
 Everything is saved in `data/`: `dqf.sqlite` (questions, pairs, import log, every search/compare result),
 `trigram_index.npz` + `trigram_index.vocab.json` (the index) and `tfidf_word.json` / `tfidf_char.json` (document
 frequencies). After a restart the app loads these files and **Insights → History** still shows earlier results.
+
+---
+
+## Deployment (Hugging Face Spaces, free)
+
+The repo contains a `Dockerfile`. When the image is built it downloads the public Kaggle dataset
+(`scripts/download_data.py`), imports it and builds the index. The container then serves the app with gunicorn
+on port 7860 and uses about 320 MB of RAM. The YAML block at the top of this README is the Space configuration.
+
+1. Create a free account at https://huggingface.co and click **New Space**.
+2. Space name `duplicate-question-finder`, SDK **Docker**, template **Blank**, hardware **CPU basic (free)**,
+   visibility **Public**. Click **Create Space**.
+3. Create a token with **write** access at https://huggingface.co/settings/tokens.
+4. Push this repository to the Space (use the token as the password when asked):
+
+```powershell
+git remote add space https://huggingface.co/spaces/<hf-username>/duplicate-question-finder
+git push space main
+```
+
+The first build takes about 3–5 minutes. The app is then live at
+`https://<hf-username>-duplicate-question-finder.hf.space`. After later changes, `git push space main` again.
+
+Note: the Space's disk resets when it restarts, so the History there starts empty. Persistence across restarts
+is shown on a local run, where `data/dqf.sqlite` is kept.
+
+To run the same container locally: `docker build -t dqf .` then `docker run -p 7860:7860 dqf`.
 
 ---
 
